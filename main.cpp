@@ -15,3 +15,22 @@ struct TrieNode {
         }
     }
 };
+
+struct Trie {
+    TrieNode* root;
+
+    Trie() {
+        root = new TrieNode();
+    }
+    ~Trie() {
+        clear(root);
+    }
+    void clear(TrieNode* node) {
+        if (!node) return;
+        for (int i = 0; i < ALPHABET_SIZE; i++) {
+            if (node->children[i]) {
+                clear(node->children[i]);
+            }
+        }
+        delete node;
+    }
