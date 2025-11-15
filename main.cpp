@@ -46,3 +46,15 @@ struct Trie {
         }
         node->isEnd = true;
     }
+
+    bool search(string word) {
+        TrieNode* node = root;
+        for (char ch : word) {
+            int index = ch - 'a';
+            if (!node->children[index]) {
+                return false;
+            }
+            node = node->children[index];
+        }
+        return node->isEnd;
+    }
