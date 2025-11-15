@@ -58,3 +58,15 @@ struct Trie {
         }
         return node->isEnd;
     }
+
+    bool startsWith(string prefix) {
+        TrieNode* node = root;
+        for (char ch : prefix) {
+            int index = ch - 'a';
+            if (!node->children[index]) {
+                return false;
+            }
+            node = node->children[index];
+        }
+        return true;
+    }
