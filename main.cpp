@@ -108,3 +108,35 @@ private:
         return true;
     }
 };
+
+int main() {
+    Trie dictionary;
+    
+    cout << "=== INSERTING WORDS ===" << endl;
+    dictionary.insert("hello");
+    dictionary.insert("world");
+    dictionary.insert("help");
+    dictionary.insert("hero");
+    cout << "Inserted: hello, world, help, hero" << endl << endl;
+    
+    cout << "=== SEARCH OPERATIONS ===" << endl;
+    cout << "Search 'hello': " << dictionary.search("hello") << endl;
+    cout << "Search 'help': " << dictionary.search("help") << endl;
+    cout << "Search 'hero': " << dictionary.search("hero") << endl;
+    cout << "Search 'he': " << dictionary.search("he") << endl;
+    cout << endl;
+    
+    cout << "=== PREFIX SEARCH ===" << endl;
+    cout << "Prefix 'he': " << dictionary.startsWith("he") << endl;
+    cout << "Prefix 'wo': " << dictionary.startsWith("wo") << endl;
+    cout << "Prefix 'ha': " << dictionary.startsWith("ha") << endl;
+    cout << endl;
+
+    cout << "=== DELETE OPERATION ===" << endl;
+    dictionary.remove("help");
+    cout << "After deleting 'help':" << endl;
+    cout << "Search 'help': " << dictionary.search("help") << endl;
+    cout << "Prefix 'he': " << dictionary.startsWith("he") << endl;
+    
+    return 0;
+}
