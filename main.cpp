@@ -70,3 +70,41 @@ struct Trie {
         }
         return true;
     }
+
+    bool remove(string word) {
+        return deleteWord(root, word, 0);
+    }
+    
+private:
+    bool deleteWord(TrieNode* node, string word, int depth) {
+        if (!node) return false;
+        
+        if (depth == word.length()) {
+            if (!node->isEnd) return false;
+            node->isEnd = false;
+            return isEmpty(node);
+        }
+        
+        int index = word[depth] - 'a';
+        TrieNode* child = node->children[index];
+        
+        if (!child) return false;
+        
+        bool shouldDelete = deleteWord(child, word, depth + 1);
+        
+        if (shouldDelete) {
+            delete child;
+            node->children[index] = nullptr;
+            return !node->isEnd && isEmpty(node);
+        }
+        
+        return false;
+    }
+    
+    bool isEmpty(TrieNode* node) {
+        for (int i = 0; i < ALPHABET_SIZE; i++) {
+            if (node->children[i]) return false;
+        }
+        return true;
+    }
+};
